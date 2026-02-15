@@ -1,0 +1,22 @@
+name: macOS Runner
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Show macOS version
+        run: sw_vers
+
+      - name: Show system info
+        run: system_profiler SPSoftwareDataType
+
+      - name: Run a command
+        run: echo "Hello from macOS 🚀"
